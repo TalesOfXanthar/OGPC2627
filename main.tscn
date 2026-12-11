@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dyl6ucvg681x4"]
+
+[ext_resource type="PackedScene" uid="uid://d3i6o4u23ubux" path="res://main_menu.tscn" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://b3kla6ebqfxse" path="res://depth_map.tscn" id="2_0xm2m"]
+
+[node name="Main" type="Node" unique_id=1769061082]
+
+[node name="MainMenu" parent="." unique_id=998724611 instance=ExtResource("1_0xm2m")]
+
+[node name="DepthMap" parent="." unique_id=2115434293 instance=ExtResource("2_0xm2m")]

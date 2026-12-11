@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b3kla6ebqfxse"]
+
+[ext_resource type="PackedScene" uid="uid://dqk0vxjqjj8ge" path="res://game_world.tscn" id="1_oil6v"]
+
+[sub_resource type="Gradient" id="Gradient_d3etj"]
+offsets = PackedFloat32Array(0, 0.5241546, 1)
+colors = PackedColorArray(1, 0, 1, 1, 0, 0.67049325, 0.14405599, 1, 1, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_44uij"]
+gradient = SubResource("Gradient_d3etj")
+
+[node name="DepthMap" type="Node2D" unique_id=2115434293]
+
+[node name="ColorRect" type="Sprite2D" parent="." unique_id=1365000898]
+position = Vector2(512, 608)
+rotation = 1.5707964
+scale = Vector2(4.75, 1024.431)
+texture = SubResource("GradientTexture1D_44uij")
+
+[node name="GameWorld" parent="." unique_id=2045356085 instance=ExtResource("1_oil6v")]
