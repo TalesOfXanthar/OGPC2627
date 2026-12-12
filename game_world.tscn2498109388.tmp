@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://dqk0vxjqjj8ge"]
+
+[ext_resource type="Script" uid="uid://djyg07sscldp7" path="res://game_world.gd" id="1_hly68"]
+[ext_resource type="Texture2D" uid="uid://h8cc7ihrv063" path="res://camera_placeholder2.png" id="2_bvgre"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_44uij"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s508q"]
+size = Vector2(128, 128)
+
+[sub_resource type="QuadMesh" id="QuadMesh_s508q"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_s508q"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_beeyl"]
+size = Vector2(192, 448)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qllfj"]
+size = Vector2(832, 512)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wkaqm"]
+size = Vector2(896, 64)
+
+[node name="GameWorld" type="Node2D" unique_id=2045356085 node_paths=PackedStringArray("collision_top", "collision_left", "collision_bottom", "collision_right")]
+script = ExtResource("1_hly68")
+collision_top = NodePath("WorldArea/CollisionTop")
+collision_left = NodePath("WorldArea/CollisionLeft")
+collision_bottom = NodePath("WorldArea/CollisionBottom")
+collision_right = NodePath("WorldArea/CollisionRight")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=110482498]
+visible = false
+offset_right = 1024.0
+offset_bottom = 576.0
+color = Color(0, 0.15294118, 1, 1)
+
+[node name="PictureArea" type="Area2D" parent="." unique_id=897990322]
+position = Vector2(160, 96)
+
+[node name="ReferenceRect" type="ColorRect" parent="PictureArea" unique_id=985472587]
+visible = false
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+
+[node name="Sprite2D" type="Sprite2D" parent="PictureArea" unique_id=1297988939]
+z_index = 1
+position = Vector2(-6.67572e-06, 8.106232e-06)
+scale = Vector2(4.000001, 3.9999998)
+texture = ExtResource("2_bvgre")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PictureArea" unique_id=1482589406]
+shape = SubResource("RectangleShape2D_44uij")
+
+[node name="WorldArea" type="Area2D" parent="." unique_id=965578080]
+
+[node name="CollisionLeft" type="CollisionShape2D" parent="WorldArea" unique_id=442363740]
+position = Vector2(64, 64)
+shape = SubResource("RectangleShape2D_s508q")
+
+[node name="Sprite2D" type="MeshInstance2D" parent="WorldArea/CollisionLeft" unique_id=1013235601]
+visible = false
+modulate = Color(1, 1, 1, 0.36078432)
+scale = Vector2(128, 128)
+mesh = SubResource("QuadMesh_s508q")
+texture = SubResource("PlaceholderTexture2D_s508q")
+
+[node name="CollisionBottom" type="CollisionShape2D" parent="WorldArea" unique_id=2041015991]
+position = Vector2(96, 352)
+shape = SubResource("RectangleShape2D_beeyl")
+
+[node name="Sprite2D" type="MeshInstance2D" parent="WorldArea/CollisionBottom" unique_id=1733282228]
+visible = false
+modulate = Color(1, 1, 1, 0.36078432)
+position = Vector2(-3.0517578e-05, -5.722046e-06)
+scale = Vector2(191.99997, 448)
+mesh = SubResource("QuadMesh_s508q")
+texture = SubResource("PlaceholderTexture2D_s508q")
+
+[node name="CollisionRight" type="CollisionShape2D" parent="WorldArea" unique_id=1741167527]
+position = Vector2(608, 320)
+shape = SubResource("RectangleShape2D_qllfj")
+
+[node name="Sprite2D" type="MeshInstance2D" parent="WorldArea/CollisionRight" unique_id=392373172]
+visible = false
+modulate = Color(1, 1, 1, 0.36078432)
+position = Vector2(0, 2.2888184e-05)
+scale = Vector2(832, 512.00006)
+mesh = SubResource("QuadMesh_s508q")
+texture = SubResource("PlaceholderTexture2D_s508q")
+
+[node name="CollisionTop" type="CollisionShape2D" parent="WorldArea" unique_id=1008438826]
+position = Vector2(576, 32)
+shape = SubResource("RectangleShape2D_wkaqm")
+
+[node name="Sprite2D" type="MeshInstance2D" parent="WorldArea/CollisionTop" unique_id=1154981458]
+visible = false
+modulate = Color(1, 1, 1, 0.36078432)
+position = Vector2(5.4359436e-05, 3.8146964e-06)
+scale = Vector2(896.00006, 63.999992)
+mesh = SubResource("QuadMesh_s508q")
+texture = SubResource("PlaceholderTexture2D_s508q")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1492469550]
+position = Vector2(512, 288)

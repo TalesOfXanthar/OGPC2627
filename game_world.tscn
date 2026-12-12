@@ -2,9 +2,7 @@
 
 [ext_resource type="Script" uid="uid://djyg07sscldp7" path="res://game_world.gd" id="1_hly68"]
 [ext_resource type="Texture2D" uid="uid://h8cc7ihrv063" path="res://camera_placeholder2.png" id="2_bvgre"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_44uij"]
-size = Vector2(64, 64)
+[ext_resource type="Texture2D" uid="uid://2p6v6vemmm64" path="res://new_viewport_texture.tres" id="3_e08lw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s508q"]
 size = Vector2(128, 128)
@@ -22,83 +20,137 @@ size = Vector2(832, 512)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wkaqm"]
 size = Vector2(896, 64)
 
-[node name="GameWorld" type="Node2D" unique_id=2045356085 node_paths=PackedStringArray("camera_node", "collision_top", "collision_left", "collision_bottom", "collision_right")]
-script = ExtResource("1_hly68")
-camera_node = NodePath("PictureArea")
-collision_top = NodePath("WorldArea/CollisionTop")
-collision_left = NodePath("WorldArea/CollisionLeft")
-collision_bottom = NodePath("WorldArea/CollisionBottom")
-collision_right = NodePath("WorldArea/CollisionRight")
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_44uij"]
+size = Vector2(64, 64)
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=110482498]
+[sub_resource type="Gradient" id="Gradient_d3etj"]
+offsets = PackedFloat32Array(0, 0.5241546, 1)
+colors = PackedColorArray(1, 0, 1, 1, 0, 0.67049325, 0.14405599, 1, 1, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ea1x0"]
+gradient = SubResource("Gradient_d3etj")
+
+[node name="GameWorld" type="Node2D" unique_id=2045356085 node_paths=PackedStringArray("picture_node", "cam_sub_viewport", "main_camera")]
+script = ExtResource("1_hly68")
+picture_node = NodePath("Player")
+cam_sub_viewport = NodePath("World/SubViewport/ViewportCamera")
+main_camera = NodePath("WorldCamera")
+metadata/_edit_lock_ = true
+
+[node name="PlayerScreen" type="Node2D" parent="." unique_id=649496958]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="PlayerScreen" unique_id=110482498]
 visible = false
 offset_right = 1024.0
 offset_bottom = 576.0
 color = Color(0, 0.15294118, 1, 1)
 
-[node name="PictureArea" type="Area2D" parent="." unique_id=897990322]
-position = Vector2(160, 96)
+[node name="PictureArea" type="Area2D" parent="PlayerScreen" unique_id=897990322]
+position = Vector2(552, 184)
 
-[node name="ReferenceRect" type="ColorRect" parent="PictureArea" unique_id=985472587]
+[node name="ReferenceRect" type="ColorRect" parent="PlayerScreen/PictureArea" unique_id=985472587]
 visible = false
 offset_left = -32.0
 offset_top = -32.0
 offset_right = 32.0
 offset_bottom = 32.0
 
-[node name="Sprite2D" type="Sprite2D" parent="PictureArea" unique_id=1297988939]
-z_index = 1
-position = Vector2(-6.67572e-06, 8.106232e-06)
-scale = Vector2(4.000001, 3.9999998)
-texture = ExtResource("2_bvgre")
+[node name="WorldArea" type="Area2D" parent="PlayerScreen/PictureArea" unique_id=965578080]
+position = Vector2(-160, -96)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PictureArea" unique_id=1482589406]
-shape = SubResource("RectangleShape2D_44uij")
-
-[node name="WorldArea" type="Area2D" parent="." unique_id=965578080]
-
-[node name="CollisionLeft" type="CollisionShape2D" parent="WorldArea" unique_id=442363740]
-position = Vector2(64, 64)
+[node name="CollisionLeft" type="CollisionShape2D" parent="PlayerScreen/PictureArea/WorldArea" unique_id=442363740]
+position = Vector2(456, 152)
 shape = SubResource("RectangleShape2D_s508q")
 
-[node name="Sprite2D" type="MeshInstance2D" parent="WorldArea/CollisionLeft" unique_id=1013235601]
+[node name="Sprite2D" type="MeshInstance2D" parent="PlayerScreen/PictureArea/WorldArea/CollisionLeft" unique_id=1013235601]
 modulate = Color(1, 1, 1, 0.36078432)
 scale = Vector2(128, 128)
 mesh = SubResource("QuadMesh_s508q")
 texture = SubResource("PlaceholderTexture2D_s508q")
 
-[node name="CollisionBottom" type="CollisionShape2D" parent="WorldArea" unique_id=2041015991]
-position = Vector2(96, 352)
+[node name="CollisionBottom" type="CollisionShape2D" parent="PlayerScreen/PictureArea/WorldArea" unique_id=2041015991]
+position = Vector2(488, 440)
 shape = SubResource("RectangleShape2D_beeyl")
 
-[node name="Sprite2D" type="MeshInstance2D" parent="WorldArea/CollisionBottom" unique_id=1733282228]
+[node name="Sprite2D" type="MeshInstance2D" parent="PlayerScreen/PictureArea/WorldArea/CollisionBottom" unique_id=1733282228]
 modulate = Color(1, 1, 1, 0.36078432)
 position = Vector2(-3.0517578e-05, -5.722046e-06)
 scale = Vector2(191.99997, 448)
 mesh = SubResource("QuadMesh_s508q")
 texture = SubResource("PlaceholderTexture2D_s508q")
 
-[node name="CollisionRight" type="CollisionShape2D" parent="WorldArea" unique_id=1741167527]
+[node name="CollisionRight" type="CollisionShape2D" parent="PlayerScreen/PictureArea/WorldArea" unique_id=1741167527]
 position = Vector2(608, 320)
 shape = SubResource("RectangleShape2D_qllfj")
 
-[node name="Sprite2D" type="MeshInstance2D" parent="WorldArea/CollisionRight" unique_id=392373172]
+[node name="Sprite2D" type="MeshInstance2D" parent="PlayerScreen/PictureArea/WorldArea/CollisionRight" unique_id=392373172]
 modulate = Color(1, 1, 1, 0.36078432)
 position = Vector2(0, 2.2888184e-05)
 scale = Vector2(832, 512.00006)
 mesh = SubResource("QuadMesh_s508q")
 texture = SubResource("PlaceholderTexture2D_s508q")
 
-[node name="CollisionTop" type="CollisionShape2D" parent="WorldArea" unique_id=1008438826]
+[node name="CollisionTop" type="CollisionShape2D" parent="PlayerScreen/PictureArea/WorldArea" unique_id=1008438826]
 position = Vector2(576, 32)
 shape = SubResource("RectangleShape2D_wkaqm")
 
-[node name="Sprite2D" type="MeshInstance2D" parent="WorldArea/CollisionTop" unique_id=1154981458]
+[node name="Sprite2D" type="MeshInstance2D" parent="PlayerScreen/PictureArea/WorldArea/CollisionTop" unique_id=1154981458]
+visible = false
 modulate = Color(1, 1, 1, 0.36078432)
 position = Vector2(5.4359436e-05, 3.8146964e-06)
 scale = Vector2(896.00006, 63.999992)
 mesh = SubResource("QuadMesh_s508q")
 texture = SubResource("PlaceholderTexture2D_s508q")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1492469550]
-position = Vector2(512, 288)
+[node name="Sprite2D" type="Sprite2D" parent="PlayerScreen/PictureArea" unique_id=1297988939]
+z_index = 1
+position = Vector2(-6.67572e-06, 8.106232e-06)
+scale = Vector2(4.000001, 3.9999998)
+texture = ExtResource("2_bvgre")
+
+[node name="Sprite2D2" type="Sprite2D" parent="PlayerScreen/PictureArea" unique_id=2070515521]
+z_index = 1
+position = Vector2(-32.000015, -32.000004)
+scale = Vector2(64.000015, 64.00001)
+texture = ExtResource("3_e08lw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerScreen/PictureArea" unique_id=1482589406]
+shape = SubResource("RectangleShape2D_44uij")
+
+[node name="Map" type="Node" parent="." unique_id=1832032268]
+
+[node name="Player" type="Node2D" parent="." unique_id=1772817465]
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=1482164278]
+position = Vector2(-2.861023e-06, 2.861023e-06)
+scale = Vector2(4, 4)
+texture = ExtResource("2_bvgre")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Player" unique_id=1088276422]
+texture = ExtResource("3_e08lw")
+
+[node name="WorldCamera" type="Camera2D" parent="." unique_id=1561819533]
+
+[node name="World" type="Node" parent="." unique_id=910305667]
+
+[node name="SubViewport" type="SubViewport" parent="World" unique_id=683265218]
+disable_3d = true
+handle_input_locally = false
+size = Vector2i(64, 64)
+render_target_update_mode = 4
+
+[node name="ViewportCamera" type="Camera2D" parent="World/SubViewport" unique_id=1867422539]
+
+[node name="ColorRect" type="Sprite2D" parent="World/SubViewport" unique_id=79910613]
+position = Vector2(512, 607.99994)
+rotation = 1.5707964
+scale = Vector2(4.75, 1024.431)
+texture = SubResource("GradientTexture1D_ea1x0")
+
+[node name="ColorRect" type="Sprite2D" parent="World" unique_id=1773930302]
+z_index = -1
+position = Vector2(512, 607.99994)
+rotation = 1.5707964
+scale = Vector2(4.75, 1024.431)
+texture = SubResource("GradientTexture1D_ea1x0")

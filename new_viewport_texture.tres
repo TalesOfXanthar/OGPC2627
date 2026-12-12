@@ -1,0 +1,4 @@
+[gd_resource type="ViewportTexture" format=3 uid="uid://2p6v6vemmm64"]
+
+[resource]
+viewport_path = NodePath("World/SubViewport")
