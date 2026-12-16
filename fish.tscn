@@ -1,16 +1,16 @@
 [gd_scene format=3 uid="uid://dmmj570j4kyqs"]
 
 [ext_resource type="Script" uid="uid://so7m7r0cps08" path="res://fish.gd" id="1_hgn23"]
-[ext_resource type="Texture2D" uid="uid://c44kfvmntrerw" path="res://salmon_wip.webp" id="2_6ik3a"]
+[ext_resource type="Texture2D" uid="uid://dw8r3nce3u68p" path="res://tuna.webp" id="2_hgn23"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_44uij"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_6ik3a")
+"texture": ExtResource("2_hgn23")
 }],
 "loop": 1,
-"name": &"salmon",
+"name": &"tuna",
 "speed": 5.0
 }]
 
@@ -19,9 +19,9 @@ script = ExtResource("1_hgn23")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=48554459]
 sprite_frames = SubResource("SpriteFrames_44uij")
-animation = &"salmon"
-frame_progress = 0.7114854
+animation = &"tuna"
 metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=466417667]
-polygon = PackedVector2Array(32, -16, -320, 144, -24, 240, 224, 144, 344, 192, 344, 0, 208, 80, 32, 32)
+position = Vector2(8, 0)
+polygon = PackedVector2Array(-128, -160, -168, -96, -336, -48, -416, 16, -256, 88, 0, 104, 256, 8, 352, 136, 392, -176, 296, -40)

@@ -1,6 +1,6 @@
 extends Node2D
 
-@export var fish_name := "salmon"
+@export var fish_name := "tuna"
 
 func _ready() -> void:
 	set_meta("fish_name", fish_name)

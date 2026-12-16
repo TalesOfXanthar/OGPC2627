@@ -8,12 +8,12 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ob8p0"]
 size = Vector2(64, 64)
 
-[sub_resource type="Gradient" id="Gradient_e3xe6"]
-offsets = PackedFloat32Array(0, 0.5241546, 1)
-colors = PackedColorArray(1, 0, 1, 1, 0, 0.67049325, 0.14405599, 1, 1, 0, 0, 1)
+[sub_resource type="Gradient" id="Gradient_d3etj"]
+offsets = PackedFloat32Array(0, 0.75735295, 1)
+colors = PackedColorArray(0.75752664, 0.8387418, 1, 1, 0.29594782, 0.0007215762, 0.74046236, 1, 0.33333334, 0, 0, 1)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_ea1x0"]
-gradient = SubResource("Gradient_e3xe6")
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_e08lw"]
+gradient = SubResource("Gradient_d3etj")
 
 [node name="GameWorld" type="Node2D" unique_id=2045356085 node_paths=PackedStringArray("picture_node", "cam_sub_viewport", "main_camera", "viewport_collider")]
 script = ExtResource("1_hly68")
@@ -55,9 +55,9 @@ shape = SubResource("RectangleShape2D_ob8p0")
 
 [node name="ViewportCamera" type="Camera2D" parent="World/SubViewport/HiddenPlayer" unique_id=1867422539]
 
-[node name="ColorRect" type="Sprite2D" parent="World" unique_id=1773930302]
+[node name="ColorRect2" type="Sprite2D" parent="World" unique_id=1351596245]
 z_index = -1
-position = Vector2(512, 607.99994)
+position = Vector2(-454.28015, 1023.4796)
 rotation = 1.5707964
-scale = Vector2(4.75, 1024.431)
-texture = SubResource("GradientTexture1D_ea1x0")
+scale = Vector2(17.621815, 9327.613)
+texture = SubResource("GradientTexture1D_e08lw")
