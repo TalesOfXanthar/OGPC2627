@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dmmj570j4kyqs"]
+
+[ext_resource type="Script" uid="uid://so7m7r0cps08" path="res://fish.gd" id="1_hgn23"]
+[ext_resource type="Texture2D" uid="uid://c44kfvmntrerw" path="res://salmon_wip.webp" id="2_6ik3a"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_44uij"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_6ik3a")
+}],
+"loop": 1,
+"name": &"salmon",
+"speed": 5.0
+}]
+
+[node name="Fish" type="Node2D" unique_id=1428370329]
+script = ExtResource("1_hgn23")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=48554459]
+sprite_frames = SubResource("SpriteFrames_44uij")
+animation = &"salmon"
+frame_progress = 0.7114854

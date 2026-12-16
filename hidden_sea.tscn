@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bxkxvwtyng7xn"]
+
+[ext_resource type="PackedScene" uid="uid://dmmj570j4kyqs" path="res://fish.tscn" id="1_ex88g"]
+
+[sub_resource type="Gradient" id="Gradient_d3etj"]
+offsets = PackedFloat32Array(0, 0.5241546, 1)
+colors = PackedColorArray(1, 0, 1, 1, 0, 0.67049325, 0.14405599, 1, 1, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_blbgv"]
+gradient = SubResource("Gradient_d3etj")
+
+[node name="HiddenSea" type="Node2D" unique_id=444581339]
+
+[node name="ColorRect" type="Sprite2D" parent="." unique_id=951957227]
+position = Vector2(512, 607.99994)
+rotation = 1.5707964
+scale = Vector2(4.75, 1024.431)
+texture = SubResource("GradientTexture1D_blbgv")
+
+[node name="Fish" parent="." unique_id=1428370329 instance=ExtResource("1_ex88g")]
+position = Vector2(336, 320)
+scale = Vector2(0.25, 0.25)
